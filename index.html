@@ -4,6 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Land for Sale — Komiža, Vis, Croatia</title>
+  <meta name="description" content="A rare opportunity to own land on the island of Vis, in Komiža — filmed in Mamma Mia and just 450m from the Adriatic Sea." />
+
+  <!-- Open Graph / Facebook, WhatsApp, iMessage, etc. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vis-island.vercel.app/" />
+  <meta property="og:title" content="Land for Sale in Paradise — Komiža, Vis, Croatia" />
+  <meta property="og:description" content="A rare opportunity to own land on the island of Vis, in Komiža — filmed in Mamma Mia and just 450m from the Adriatic Sea." />
+  <meta property="og:image" content="https://vis-island.vercel.app/komiza1.jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Land for Sale in Paradise — Komiža, Vis, Croatia" />
+  <meta name="twitter:description" content="A rare opportunity to own land on the island of Vis, in Komiža — filmed in Mamma Mia and just 450m from the Adriatic Sea." />
+  <meta name="twitter:image" content="https://vis-island.vercel.app/komiza1.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -31,6 +47,11 @@
       font-size: 16px;
       line-height: 1.6;
       overflow-x: hidden;
+      opacity: 0;
+      animation: pageFadeIn 0.8s ease forwards;
+    }
+    @keyframes pageFadeIn {
+      to { opacity: 1; }
     }
 
     /* ── NAV ── */
@@ -42,8 +63,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: background 0.4s, backdrop-filter 0.4s;
+      transition: background 0.4s, backdrop-filter 0.4s, top 0.4s ease;
     }
+    nav.pushed { top: 38px; }
     nav.scrolled {
       background: rgba(250, 250, 248, 0.92);
       backdrop-filter: blur(12px);
@@ -76,6 +98,34 @@
     nav.scrolled .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--gold); }
 
+    /* ── STICKY INFO BAR ── */
+    .info-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 99;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--ink);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      transform: translateY(-100%);
+      transition: transform 0.4s ease;
+    }
+    .info-bar.visible { transform: translateY(0); }
+    .info-bar em {
+      font-style: normal;
+      color: rgba(255,255,255,0.5);
+      font-weight: 300;
+    }
+    .info-bar .info-dot { color: var(--gold); }
+    @media (max-width: 600px) {
+      .info-bar { font-size: 0.62rem; gap: 0.5rem; padding: 0.55rem 1rem; flex-wrap: wrap; }
+    }
+
     /* ── HERO ── */
     #hero {
       position: relative;
@@ -90,11 +140,20 @@
       position: absolute;
       inset: 0;
       background: var(--sea);
+      overflow: hidden;
     }
     .hero-video-wrap video {
       width: 100%; height: 100%;
       object-fit: cover;
       display: block;
+      animation: heroZoom 24s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video-wrap video { animation: none; }
     }
     /* Placeholder shown when no video */
     .hero-video-placeholder {
@@ -288,6 +347,12 @@
       color: var(--ink);
       line-height: 1.3;
     }
+    .count-up {
+      font-weight: 500;
+      font-size: 1.55rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
     .card-note {
       font-size: 0.78rem;
       color: var(--muted);
@@ -312,13 +377,16 @@
       gap: 1rem;
     }
     .gallery-item {
+      position: relative;
       overflow: hidden;
       cursor: pointer;
       background: var(--stone);
       opacity: 0;
       transform: translateY(20px);
-      transition: opacity 0.6s, transform 0.6s;
+      transition: opacity 0.6s, transform 0.6s, box-shadow 0.4s;
+      box-shadow: inset 0 0 0 0px var(--gold);
     }
+    .gallery-item:hover { box-shadow: inset 0 0 0 2px var(--gold); }
     .gallery-item.visible { opacity: 1; transform: translateY(0); }
     .gallery-item:nth-child(1) { grid-column: span 7; grid-row: span 2; }
     .gallery-item:nth-child(2) { grid-column: span 5; }
@@ -589,13 +657,22 @@
     </ul>
   </nav>
 
+  <!-- STICKY INFO BAR -->
+  <div class="info-bar" id="infoBar">
+    <span>88 m² <em>building footprint</em></span>
+    <span class="info-dot">&middot;</span>
+    <span>450 m <em>to the beach</em></span>
+    <span class="info-dot">&middot;</span>
+    <span>Komiža, Vis, Croatia</span>
+  </div>
+
   <!-- HERO -->
   <section id="hero">
-   <div class="hero-video-wrap">
-  <video autoplay muted loop playsinline>
-    <source src="hero.mov" type="video/mp4" />
-  </video>
-</div>
+    <div class="hero-video-wrap">
+      <video autoplay muted loop playsinline>
+        <source src="hero.mov" type="video/mp4" />
+      </video>
+    </div>
 
     <div class="hero-content">
       <p class="hero-eyebrow">Komiža, Island of Vis, Croatia</p>
@@ -622,19 +699,19 @@
       <div class="card">
         <div class="card-icon">◻</div>
         <div class="card-label">Plot Size</div>
-        <div class="card-value">88 m²</div>
+        <div class="card-value"><span class="count-up" data-count-to="88">0</span> m²</div>
         <div class="card-note">Former building footprint — building permit obtainable</div>
       </div>
       <div class="card">
         <div class="card-icon">◱</div>
         <div class="card-label">Surrounding Land</div>
-        <div class="card-value">19,382 m²</div>
+        <div class="card-value"><span class="count-up" data-count-to="19382">0</span> m²</div>
         <div class="card-note">Total land area included in the sale</div>
       </div>
       <div class="card">
         <div class="card-icon">〰</div>
         <div class="card-label">Distance to Beach</div>
-        <div class="card-value">450 m</div>
+        <div class="card-value"><span class="count-up" data-count-to="450">0</span> m</div>
         <div class="card-note">Walking distance to the Adriatic</div>
       </div>
       <div class="card">
@@ -696,12 +773,8 @@
   <!-- KOMIZA -->
   <section id="komiza">
     <div class="komiza-image">
-      <!--
-        TO ADD YOUR KOMIZA PHOTO:
-        Replace the div below with:
-        <img src="komiza.jpg" alt="Komiža, Island of Vis" />
-      -->
-<img src="slikakomize2.jpg" alt="Komiža, Island of Vis" />    </div>
+      <img src="slikakomize.jpg" alt="Komiža, Island of Vis" />
+    </div>
     <div class="komiza-text">
       <p class="section-label">Why Komiža?</p>
       <h2 class="section-title">Where the world<br>comes to disappear</h2>
@@ -772,10 +845,14 @@
   </footer>
 
   <script>
-    // Nav scroll effect
+    // Nav scroll effect + sticky info bar
     const navbar = document.getElementById('navbar');
+    const infoBar = document.getElementById('infoBar');
     window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      const scrolled = window.scrollY > 60;
+      navbar.classList.toggle('scrolled', scrolled);
+      infoBar.classList.toggle('visible', scrolled);
+      navbar.classList.toggle('pushed', scrolled);
     });
 
     // Scroll-triggered reveal
@@ -789,6 +866,28 @@
       });
     }, { threshold: 0.12 });
     revealEls.forEach(el => observer.observe(el));
+
+    // Count-up number animation
+    const countEls = document.querySelectorAll('.count-up');
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.countTo, 10);
+          const duration = 1400;
+          const start = performance.now();
+          function tick(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(eased * target).toLocaleString('en-US');
+            if (progress < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          countObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    countEls.forEach(el => countObserver.observe(el));
 
     // Lightbox
     const lightbox = document.getElementById('lightbox');
